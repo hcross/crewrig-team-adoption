@@ -1,0 +1,14 @@
+{
+  "name": "crewrig-team-adoption",
+  "private": true,
+  "type": "module",
+  "description": "Présentation : du bricolage individuel à l’équipe augmentée, ce que crewrig résout",
+  "scripts": {
+    "serve": "./serve.sh",
+    "check": "node scripts/check-slides.mjs",
+    "pdf": "node scripts/export-pdf.mjs"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^19.11.1"
+  }
+}

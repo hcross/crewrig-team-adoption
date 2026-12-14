@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Du bricolage individuel à l’équipe augmentée — ce que crewrig résout</title>
+<meta name="description" content="Présentation : ce que crewrig résout quand une équipe adopte les agents de code. 17 diapositives, environ 18 minutes.">
+<link rel="preload" href="assets/fonts/fraunces-latin-full-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/reveal/dist/reset.css">
+<link rel="stylesheet" href="vendor/reveal/dist/reveal.css">
+<link rel="stylesheet" href="assets/css/deck.css">
+</head>
+<body>
+<div class="reveal"><div class="slides">
+
+<!-- ================================================================ 01 -->
+<section class="cover bare" data-act="0" data-timing="30">
+<div class="frame">
+  <div class="left">
+    <div class="eyebrow" style="margin-bottom:28px">crewrig · adopter les agents de code en équipe</div>
+    <h1>Du bricolage individuel à l’équipe <em>augmentée</em></h1>
+    <p class="lead" style="margin-top:28px!important;font-size:23px">Ce que crewrig résout, et ce qu’il reste à faire.</p>
+  </div>
+  <svg class="dg motif" width="470" height="470" viewBox="0 0 470 470" aria-hidden="true">
+    <!-- scattered individual setups -->
+    <g>
+      <rect class="boxm" x="10" y="40" width="34" height="34" transform="rotate(-9 27 57)"/>
+      <rect class="boxm" x="74" y="8" width="26" height="26" transform="rotate(12 87 21)"/>
+      <rect class="boxm" x="30" y="128" width="28" height="28" transform="rotate(6 44 142)"/>
+      <rect class="boxm" x="96" y="96" width="38" height="38" transform="rotate(-14 115 115)"/>
+      <rect class="boxm" x="4" y="214" width="30" height="30" transform="rotate(17 19 229)"/>
+      <rect class="boxm" x="78" y="196" width="24" height="24" transform="rotate(-4 90 208)"/>
+      <rect class="boxm" x="40" y="294" width="36" height="36" transform="rotate(-11 58 312)"/>
+      <rect class="boxm" x="112" y="286" width="26" height="26" transform="rotate(9 125 299)"/>
+      <rect class="boxm" x="20" y="384" width="28" height="28" transform="rotate(4 34 398)"/>
+      <rect class="boxm" x="96" y="380" width="34" height="34" transform="rotate(-16 113 397)"/>
+    </g>
+    <!-- converging lines -->
+    <g class="ln2">
+      <path d="M44 58 C 160 70, 200 200, 262 232"/>
+      <path d="M100 22 C 190 40, 210 190, 262 232"/>
+      <path d="M58 142 C 160 150, 210 220, 262 232"/>
+      <path d="M134 116 C 200 130, 220 210, 262 232"/>
+      <path d="M34 230 C 140 232, 200 232, 262 232"/>
+      <path d="M102 208 C 180 212, 220 228, 262 232"/>
+      <path d="M76 312 C 170 300, 210 246, 262 232"/>
+      <path d="M138 299 C 200 290, 230 246, 262 232"/>
+      <path d="M48 398 C 170 380, 210 260, 262 232"/>
+      <path d="M130 397 C 210 370, 230 260, 262 232"/>
+    </g>
+    <circle class="fa" cx="262" cy="232" r="4"/>
+    <!-- the shared, layered configuration -->
+    <g>
+      <path class="box" d="M370 262 L462 302 L370 342 L278 302 Z"/>
+      <path class="box" d="M370 234 L462 274 L370 314 L278 274 Z"/>
+      <path class="box" d="M370 206 L462 246 L370 286 L278 246 Z"/>
+      <path class="box" d="M370 178 L462 218 L370 258 L278 218 Z"/>
+      <path class="boxa" d="M370 150 L462 190 L370 230 L278 190 Z"/>
+    </g>
+    <path class="ln2" d="M262 232 L282 232"/>
+  </svg>
+  <div class="meta">
+    <span><b>17</b> diapositives</span><span><b>18 min</b> + questions</span><span>open source · Apache 2.0</span>
+  </div>
+</div>
+<aside class="notes">
+<p><b>⏱ 0:30 — cumul 0:30</b></p>
+<p>Bonjour à toutes et à tous. Dix-huit minutes pour parler d’un sujet que vous vivez sans doute déjà : l’adoption des agents de code, non pas par une personne, mais par une équipe entière.</p>
+<p>Le fil rouge : une équipe qui adopte ces outils, vue par n’importe qui dans cette équipe : développeur, tech lead, manager, PO. Je vais d’abord poser les problèmes, ensuite montrer comment crewrig répond à chacun, et finir honnêtement sur ce qui n’est pas encore résolu.</p>
+<p>Pas de démo aujourd’hui : tout est dans le dépôt public, le lien est sur la dernière diapositive.</p>
+</aside>
+</section>
+
+<!-- ================================================================ 02 -->
+<section data-act="0" data-label="Le constat" data-timing="90">
+<div class="frame">
+  <h2>Tout le monde est « augmenté ». <em>Chacun à sa façon.</em></h2>
+  <svg class="dg" width="1136" height="150" viewBox="0 0 1136 150" style="margin-top:34px" aria-hidden="true">
+    <g id="cfgs">
+      <!-- ten personal setups, each slightly different -->
+      <g transform="translate(0 6)"><rect class="boxm" width="98" height="126" rx="2"/><text class="tm t3" x="10" y="22" style="font-size:10.5px">CLAUDE.md</text><path class="ln2" d="M10 42h70M10 56h52M10 70h76M10 84h40"/><path class="la" d="M10 98h30"/></g>
+      <g transform="translate(115 0) rotate(-2 49 63)"><rect class="boxm" width="98" height="126" rx="2"/><text class="tm t3" x="10" y="22" style="font-size:10.5px">GEMINI.md</text><path class="ln2" d="M10 42h56M10 56h76M10 70h36"/></g>
+      <g transform="translate(230 8)"><rect class="boxm" width="98" height="126" rx="2"/><text class="tm t3" x="10" y="22" style="font-size:10.5px">AGENTS.md</text><path class="ln2" d="M10 42h76M10 56h76M10 70h76M10 84h60M10 98h70"/></g>
+      <g transform="translate(345 2) rotate(2 49 63)"><rect class="boxm" width="98" height="126" rx="2"/><text class="tm t3" x="10" y="22" style="font-size:10.5px">CLAUDE.md</text><path class="ln2" d="M10 42h40M10 56h60"/><path class="la" d="M10 70h54M10 84h22"/></g>
+      <g transform="translate(460 10)"><rect class="boxm" width="98" height="126" rx="2"/><text class="tm t3" x="10" y="22" style="font-size:10.5px">prompts.txt</text><path class="ln2" d="M10 42h76M10 56h30M10 70h66M10 84h50"/></g>
+      <g transform="translate(575 0) rotate(-3 49 63)"><rect class="boxm" width="98" height="126" rx="2"/><text class="tm t3" x="10" y="22" style="font-size:10.5px">rules.md</text><path class="ln2" d="M10 42h66"/></g>
+      <g transform="translate(690 6)"><rect class="boxm" width="98" height="126" rx="2"/><text class="tm t3" x="10" y="22" style="font-size:10.5px">CLAUDE.md</text><path class="ln2" d="M10 42h76M10 56h76M10 70h20"/><path class="la" d="M10 84h62"/></g>
+      <g transform="translate(805 12) rotate(3 49 63)"><rect class="boxm" width="98" height="126" rx="2"/><text class="tm t3" x="10" y="22" style="font-size:10.5px">mcp.json</text><path class="ln2" d="M10 42h30M18 56h50M18 70h44M10 84h20"/></g>
+      <g transform="translate(920 2)"><rect class="boxm" width="98" height="126" rx="2"/><text class="tm t3" x="10" y="22" style="font-size:10.5px">AGENTS.md</text><path class="ln2" d="M10 42h56M10 56h76M10 70h76M10 84h36"/></g>
+      <g transform="translate(1035 8) rotate(-2 49 63)"><rect class="boxm" width="98" height="126" rx="2"/><text class="tm t3" x="10" y="22" style="font-size:10.5px">(rien)</text></g>
+    </g>
+  </svg>
+  <div class="stats">
+    <div class="stat"><div class="big">10</div><div class="w">configurations</div><p>une par poste, chacune bricolée à la main</p></div>
+    <div class="stat"><div class="big">10</div><div class="w">contextes</div><p>ce que l’agent sait dépend de qui l’a réglé</p></div>
+    <div class="stat"><div class="big">10</div><div class="w">façons de faire</div><p>pour la même tâche, impossibles à comparer</p></div>
+  </div>
+  <p class="lead" style="margin-top:30px!important">Le gain individuel est réel. Le gain collectif, lui, ne se produit pas tout seul.</p>
+</div>
+<aside class="notes">
+<p><b>⏱ 1:30 — cumul 2:00</b></p>
+<p>Le constat de départ. Aujourd’hui, dans une équipe de dix personnes, presque tout le monde utilise un agent de code. Tout le monde est « augmenté ». Mais chacun à sa façon.</p>
+<p>Regardez ces dix rectangles : ce sont dix postes. L’un a un CLAUDE.md soigné, l’autre un GEMINI.md, un troisième un fichier de prompts recopié d’un article, un quatrième rien du tout. Dix configurations, donc dix contextes : ce que l’agent sait du projet dépend entièrement de la personne qui l’a réglé. Et dix façons de faire la même tâche, qu’on ne peut ni comparer ni améliorer ensemble.</p>
+<p>Le gain individuel est réel, personne ne le conteste. Mais le gain collectif ne se produit pas tout seul. C’est de cet écart qu’on va parler.</p>
+<p><i>Transition :</i> d’où vient cet écart ? On a observé huit problèmes, toujours les mêmes.</p>
+</aside>
+</section>
+
+<!-- ================================================================ 03 -->
+<section data-act="1" data-label="Les huit problèmes" data-timing="120">
+<div class="frame">
+  <h2>La carte des irritants</h2>
+  <div class="map">
+    <div>
+      <div class="fam-h"><span class="n">01</span><h3>Installer</h3></div>
+      <div class="irr"><span class="num">1</span><p>Chacun bricole son installation ; l’outillage bloque les premières séances.</p></div>
+    </div>
+    <div>
+      <div class="fam-h"><span class="n">02</span><h3>Contextualiser</h3></div>
+      <div class="irr"><span class="num">2</span><p>La fenêtre de contexte sature ; l’agent repart de zéro à chaque session.</p></div>
+      <div class="irr"><span class="num">5</span><p>L’assistant doit servir toute l’équipe (PO, QA, tech lead, junior), pas seulement les développeurs confirmés.</p></div>
+      <div class="irr road"><span class="num">8</span><p>Sécurité et cloisonnement entre contextes (clients, équipes) inquiètent.</p><span class="tag">Feuille de route · acte 3</span></div>
+    </div>
+    <div>
+      <div class="fam-h"><span class="n">03</span><h3>Partager</h3></div>
+      <div class="irr"><span class="num">3</span><p>Les bonnes pratiques restent dans le terminal de leur auteur.</p></div>
+      <div class="irr"><span class="num">4</span><p>Pas le même CLI, ni les mêmes règles ou serveurs MCP. Et si l’équipe change de CLI ?</p></div>
+    </div>
+    <div>
+      <div class="fam-h"><span class="n">04</span><h3>Apprendre</h3></div>
+      <div class="irr ghost"><span class="num">2</span><p>…l’agent repart de zéro : la mémoire</p></div>
+      <div class="irr"><span class="num">6</span><p>On demande des indicateurs, mais on ne mesure ni l’usage ni le coût.</p><span class="tag">Acte 3</span></div>
+      <div class="irr"><span class="num">7</span><p>Les irritants se perdent au lieu d’améliorer l’outillage.</p></div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i></i>réponse livrée</span><span><i class="d"></i>feuille de route</span><span><i class="g"></i>suite d’un problème déjà listé</span>
+  </div>
+</div>
+<aside class="notes">
+<p><b>⏱ 2:00 — cumul 4:00</b></p>
+<p>Voici les huit problèmes sur une seule vue. On les a observés en mission d’adoption, puis généralisés. Je les range en quatre familles, qui vont structurer toute la suite : installer, contextualiser, partager, apprendre.</p>
+<p><b>Installer.</b> Un : chacun bricole son installation, et la première séance avec l’équipe part en débogage d’outillage au lieu de travail utile.</p>
+<p><b>Contextualiser.</b> Deux : la fenêtre de contexte sature, et l’agent repart de zéro à chaque session. Cinq : l’assistant doit servir toute l’équipe, le PO, le QA, le tech lead, le junior, pas seulement les développeurs confirmés qui l’ont réglé. Huit, en pointillé : la sécurité et le cloisonnement entre contextes, entre clients ou entre équipes. Je le dis tout de suite : pas encore de réponse complète, c’est la feuille de route de l’acte 3.</p>
+<p><b>Partager.</b> Trois : les bonnes pratiques, un cadre de développement par les spécifications, des skills maison, restent dans le terminal de leur auteur. Quatre : tout le monde n’a pas le même CLI, ni les mêmes règles de sécurité, ni les mêmes serveurs MCP. Et que se passe-t-il si l’équipe change de CLI en cours de route ?</p>
+<p><b>Apprendre.</b> La deuxième moitié du problème deux, la mémoire. Six : on demande des indicateurs, mais on ne mesure ni l’usage ni le coût. Sept : les irritants se racontent à la machine à café, puis se perdent, au lieu d’améliorer l’outillage.</p>
+</aside>
+</section>
+
+<!-- ================================================================ 04 -->
+<section data-act="1" data-label="Le passage à l’échelle" data-timing="90">
+<div class="frame">
+  <h2>Pourquoi ça ne passe pas à l’échelle</h2>
+  <p class="lead">Un <code>CLAUDE.md</code> recopié par personne donne N configurations qui dérivent.</p>
+  <svg class="dg" width="1136" height="330" viewBox="0 0 1136 330" style="margin-top:22px" aria-hidden="true">
+    <text class="tl" x="0" y="12">Copier un fichier</text>
+    <!-- source -->
+    <rect class="boxa" x="0" y="118" width="96" height="116" rx="2"/>
+    <text class="tm ta" x="12" y="142" style="font-size:12px">CLAUDE.md</text>
+    <path class="la" d="M12 162h70M12 176h56M12 190h70M12 204h40"/>
+    <!-- fan out -->
+    <g class="ln2">
+      <path d="M96 176 C 130 176, 130 52, 168 52"/>
+      <path d="M96 176 C 130 176, 130 114, 168 114"/>
+      <path d="M96 176 L 168 176"/>
+      <path d="M96 176 C 130 176, 130 238, 168 238"/>
+      <path d="M96 176 C 130 176, 130 300, 168 300"/>
+    </g>
+    <!-- copies drifting over time -->
+    <g>
+      <rect class="boxm" x="168" y="36" width="28" height="32"/><path class="ln" d="M196 52 C 320 52, 420 46, 560 34"/>
+      <circle class="fa" cx="300" cy="51" r="3.5"/><circle class="fa" cx="380" cy="48" r="3.5"/><circle class="fa" cx="452" cy="43" r="3.5"/>
+      <text class="t2" x="578" y="39">+ 3 règles personnelles</text>
+
+      <rect class="boxm" x="168" y="98" width="28" height="32"/><path class="ln" d="M196 114 C 320 114, 420 118, 560 124"/>
+      <circle class="fa" cx="410" cy="118" r="3.5"/>
+      <text class="t2" x="578" y="129">serveur MCP retiré</text>
+
+      <rect class="boxm" x="168" y="160" width="28" height="32"/><path class="ln" d="M196 176 L 560 176"/>
+      <text class="t2" x="578" y="181">jamais mis à jour</text>
+
+      <rect class="boxm" x="168" y="222" width="28" height="32"/><path class="ln" d="M196 238 C 320 238, 420 232, 560 228"/>
+      <circle class="fa" cx="280" cy="237" r="3.5"/><circle class="fa" cx="350" cy="235" r="3.5"/>
+      <text class="t2" x="578" y="233">réécrit pour un autre CLI</text>
+
+      <rect class="boxm" x="168" y="284" width="28" height="32"/><path class="ln" d="M196 300 C 320 300, 420 306, 560 316"/>
+      <circle class="fa" cx="330" cy="302" r="3.5"/><circle class="fa" cx="500" cy="311" r="3.5"/>
+      <text class="t2" x="578" y="321">copie d’une copie</text>
+    </g>
+    <text class="tl" x="236" y="12">le temps passe</text>
+    <path class="ln2" d="M360 8 H 556"/><path class="ln2" d="M550 3 L556 8 L550 13"/>
+
+    <!-- divider -->
+    <path class="ln2" d="M800 0 V 330" style="stroke:var(--rule)"/>
+
+    <!-- champions -->
+    <text class="tl" x="840" y="12">Qui diffuse ?</text>
+    <g transform="translate(840 44)">
+      <g class="f3">
+        <circle cx="10" cy="10" r="8" class="fr"/><circle cx="50" cy="10" r="8" class="fr"/><circle cx="90" cy="10" r="8" class="fr"/><circle cx="130" cy="10" r="8" class="fr"/><circle cx="170" cy="10" r="8" class="fr"/><circle cx="210" cy="10" r="8" class="fr"/>
+        <circle cx="10" cy="50" r="8" class="fr"/><circle cx="50" cy="50" r="8" class="fr"/><circle cx="130" cy="50" r="8" class="fr"/><circle cx="170" cy="50" r="8" class="fr"/><circle cx="210" cy="50" r="8" class="fr"/>
+        <circle cx="10" cy="90" r="8" class="fr"/><circle cx="50" cy="90" r="8" class="fr"/><circle cx="90" cy="90" r="8" class="fr"/><circle cx="130" cy="90" r="8" class="fr"/><circle cx="210" cy="90" r="8" class="fr"/>
+      </g>
+      <circle cx="90" cy="50" r="8" class="fa"/><circle cx="170" cy="90" r="8" class="fa"/>
+    </g>
+    <text class="ts" x="840" y="196">Quelques personnes</text>
+    <text class="ts" x="840" y="224">motivées.</text>
+    <text class="t2" x="840" y="262">La diffusion repose sur elles,</text>
+    <text class="t2" x="840" y="284">de poste en poste, à la main.</text>
+  </svg>
+</div>
+<aside class="notes">
+<p><b>⏱ 1:30 — cumul 5:30</b></p>
+<p>Pourquoi est-ce que ça ne passe pas à l’échelle tout seul ? Le réflexe naturel, c’est de copier le bon fichier. Quelqu’un a un CLAUDE.md qui marche bien, on le recopie.</p>
+<p>Le schéma de gauche montre ce qui se passe ensuite. Chaque copie vit sa vie : l’une reçoit trois règles personnelles, une autre perd un serveur MCP, une troisième est réécrite pour un autre CLI, une autre n’est jamais mise à jour. Au bout de quelques semaines, on a N configurations qui dérivent, et personne ne sait laquelle est la bonne.</p>
+<p>À droite, la deuxième raison : la diffusion repose sur deux ou trois personnes motivées, qui passent de poste en poste. C’est précieux, mais ça ne tient pas : leur temps est limité, et quand elles passent à autre chose, la pratique s’arrête.</p>
+<p><i>Transition :</i> alors, qu’est-ce qu’il faudrait ?</p>
+</aside>
+</section>
+
+<!-- ================================================================ 05 -->
+<section data-act="1" data-label="La cible" data-timing="90">
+<div class="frame">
+  <h2>Ce qu’il faudrait : une couche de configuration <em>commune</em></h2>
+  <svg class="dg" width="1136" height="390" viewBox="0 0 1136 390" style="margin-top:30px" aria-hidden="true">
+    <text class="tl" x="0" y="12">L’équipe</text>
+    <g transform="translate(0 30)">
+      <g transform="translate(180 0)"><circle class="ln" cx="20" cy="12" r="11"/><path class="ln" d="M0 52 C 0 30, 40 30, 40 52"/><text class="t2" x="20" y="76" text-anchor="middle">Dév</text></g>
+      <g transform="translate(340 0)"><circle class="ln" cx="20" cy="12" r="11"/><path class="ln" d="M0 52 C 0 30, 40 30, 40 52"/><text class="t2" x="20" y="76" text-anchor="middle">Tech lead</text></g>
+      <g transform="translate(500 0)"><circle class="ln" cx="20" cy="12" r="11"/><path class="ln" d="M0 52 C 0 30, 40 30, 40 52"/><text class="t2" x="20" y="76" text-anchor="middle">PO</text></g>
+      <g transform="translate(660 0)"><circle class="ln" cx="20" cy="12" r="11"/><path class="ln" d="M0 52 C 0 30, 40 30, 40 52"/><text class="t2" x="20" y="76" text-anchor="middle">QA</text></g>
+      <g transform="translate(820 0)"><circle class="ln" cx="20" cy="12" r="11"/><path class="ln" d="M0 52 C 0 30, 40 30, 40 52"/><text class="t2" x="20" y="76" text-anchor="middle">Junior</text></g>
+    </g>
+    <g class="ln2"><path d="M200 116 V 140"/><path d="M360 116 V 140"/><path d="M520 116 V 140"/><path d="M680 116 V 140"/><path d="M840 116 V 140"/></g>
+    <!-- the layer -->
+    <rect class="boxa" x="120" y="140" width="800" height="104" rx="3"/>
+    <text class="ts" x="148" y="182">Une couche de configuration</text>
+    <g transform="translate(148 214)">
+      <text class="tm" x="0" y="0">partagée</text><circle class="fa" cx="88" cy="-5" r="2.5"/>
+      <text class="tm" x="104" y="0">versionnée</text><circle class="fa" cx="208" cy="-5" r="2.5"/>
+      <text class="tm" x="224" y="0">multi-outil</text><circle class="fa" cx="328" cy="-5" r="2.5"/>
+      <text class="tm" x="344" y="0">qui apprend de l’usage</text>
+    </g>
+    <g class="ln2"><path d="M240 244 V 280"/><path d="M413 244 V 280"/><path d="M586 244 V 280"/><path d="M760 244 V 280"/></g>
+    <text class="tl" x="0" y="296">Les outils</text>
+    <g transform="translate(190 280)">
+      <g><rect class="box" x="0" y="0" width="100" height="62" rx="3"/><text class="tm t3" x="12" y="24">&gt;_</text><text class="t2" x="50" y="50" text-anchor="middle">CLI A</text></g>
+      <g transform="translate(173 0)"><rect class="box" x="0" y="0" width="100" height="62" rx="3"/><text class="tm t3" x="12" y="24">&gt;_</text><text class="t2" x="50" y="50" text-anchor="middle">CLI B</text></g>
+      <g transform="translate(346 0)"><rect class="box" x="0" y="0" width="100" height="62" rx="3"/><text class="tm t3" x="12" y="24">&gt;_</text><text class="t2" x="50" y="50" text-anchor="middle">CLI C</text></g>
+      <g transform="translate(520 0)"><rect class="box" x="0" y="0" width="100" height="62" rx="3"/><text class="tm t3" x="12" y="24">&gt;_</text><text class="t2" x="50" y="50" text-anchor="middle">CLI D</text></g>
+    </g>
+    <!-- feedback loop -->
+    <path class="la dash" d="M810 311 C 990 311, 990 192, 920 192"/>
+    <path class="la" d="M930 186 L 920 192 L 930 198"/>
+    <text class="ta" x="990" y="246">l’usage</text>
+    <text class="ta" x="990" y="266">remonte</text>
+  </svg>
+  <p class="lead" style="margin-top:6px!important">C’est la cible : un cahier des charges, pas encore un produit.</p>
+</div>
+<aside class="notes">
+<p><b>⏱ 1:30 — cumul 7:00</b></p>
+<p>Ce qu’il faudrait, c’est une couche de configuration commune, entre l’équipe et ses outils. Quatre propriétés :</p>
+<p><b>Partagée</b> : une seule source pour toute l’équipe, plus des copies. <b>Versionnée</b> : on sait quelle version tourne sur quel poste, et on la fait évoluer par revue, comme du code. <b>Multi-outil</b> : elle sert le CLI que chacun utilise, et survit au changement d’outil. Et elle <b>apprend de l’usage</b> : ce qui coince sur le terrain remonte et corrige la couche pour tout le monde. C’est la flèche en pointillé.</p>
+<p>Notez que je n’ai pas encore prononcé le nom d’un outil. C’est volontaire : c’est un cahier des charges. Que vous utilisiez crewrig ou autre chose, ce sont ces quatre propriétés qu’il faut viser.</p>
+<p><i>Transition :</i> voyons maintenant comment crewrig y répond, problème par problème.</p>
+</aside>
+</section>
+
+<!-- ================================================================ 06 -->
+<section data-act="2" data-label="Une réponse par problème" data-timing="60">
+<div class="frame">
+  <div class="g12" style="margin-top:6px">
+    <div class="c-1-5">
+      <div class="eyebrow">Présentation éclair</div>
+      <div style="font-family:var(--mono);font-size:84px;letter-spacing:-.04em;line-height:1;margin:26px 0 26px;color:var(--ink)">crew<span class="acc">rig</span></div>
+      <p style="font-family:var(--serif);font-size:27px;line-height:1.3;font-variation-settings:'opsz' 72;color:var(--ink)">Un seul endroit pour définir le comportement des assistants de code d’une organisation, livré à chaque collègue, sur son CLI.</p>
+    </div>
+    <div class="c-7-12" style="display:grid;grid-template-columns:1fr 1fr;column-gap:28px;row-gap:34px;align-content:start;margin-top:4px">
+      <div class="tile"><span class="eyebrow">Licence</span><h3>Open source</h3><p>Apache 2.0. Le code, les spécifications et les décisions d’architecture sont publics.</p></div>
+      <div class="tile"><span class="eyebrow">Modèle</span><h3>Sans SaaS ni compte</h3><p>Tout tient dans un dépôt git de l’organisation et sur le poste de chacun.</p></div>
+      <div class="tile"><span class="eyebrow">Outils</span><h3>Quatre CLI</h3><p>Claude Code, Gemini CLI, GitHub Copilot CLI, Antigravity CLI.</p></div>
+      <div class="tile"><span class="eyebrow">Origine</span><h3>Né du terrain</h3><p>Construit à partir des mêmes constats, faits en mission d’adoption.</p></div>
+    </div>
+  </div>
+  <div class="pme plain" style="grid-template-columns:repeat(4,1fr)">
+    <div><div class="k">Installer</div><p>une commande</p></div>
+    <div><div class="k">Contextualiser</div><p>des couches</p></div>
+    <div><div class="k">Partager</div><p>un catalogue, quatre CLI</p></div>
+    <div><div class="k">Apprendre</div><p>mémoire et boucle de retour</p></div>
+  </div>
+</div>
+<aside class="notes">
+<p><b>⏱ 1:00 — cumul 8:00</b></p>
+<p>crewrig, en une minute. C’est un projet open source, sous licence Apache 2.0, dont je suis le mainteneur. Sa promesse tient en une phrase : un seul endroit pour définir le comportement des assistants de code d’une organisation, puis le livrer à chaque collègue, sur le CLI qu’il utilise.</p>
+<p>Pas de SaaS, pas de compte à créer : tout tient dans un dépôt git de l’organisation et sur le poste de chacun. Quatre CLI pris en charge aujourd’hui : Claude Code, Gemini CLI, GitHub Copilot CLI et Antigravity CLI.</p>
+<p>Et il est né exactement des constats que je viens de décrire, faits en mission d’adoption. Les quatre familles en bas de l’écran sont le plan des huit prochaines minutes.</p>
+</aside>
+</section>
+
+<!-- ================================================================ 07 -->
+<section data-act="2" data-label="Installer" data-timing="60">
+<div class="frame">
+  <h2>Installer : <em>une commande</em>, une version vérifiée</h2>
+  <svg class="dg" width="1136" height="340" viewBox="0 0 1136 340" style="margin-top:26px" aria-hidden="true">
+    <!-- 1. organisation -->
+    <text class="tl" x="0" y="12">① Une fois · l’organisation</text>
+    <rect class="boxm" x="0" y="26" width="380" height="42" rx="3"/>
+    <text class="tm" x="16" y="52">node crewrig init</text>
+    <path class="ln" d="M190 68 V 92"/><path class="ln" d="M184 86 L190 92 L196 86"/>
+    <rect class="box" x="0" y="96" width="380" height="236" rx="3"/>
+    <text class="tl" x="16" y="122">Dépôt de configuration</text>
+    <rect class="boxa" x="8" y="171" width="364" height="28" rx="2"/>
+    <text class="tm" x="16" y="156">crewrig</text><text class="t3" x="196" y="156" style="font-size:14px">lanceur Node.js</text>
+    <text class="tm ta" x="16" y="190">crewrig.pin.json</text><text class="ta" x="196" y="190" style="font-size:14px">version + SHA-256</text>
+    <text class="tm" x="16" y="224">crewrig.config.toml</text><text class="t3" x="196" y="224" style="font-size:14px">réglages</text>
+    <text class="tm" x="16" y="258">config/</text><text class="t3" x="196" y="258" style="font-size:14px">identité, équipes, rôles</text>
+    <text class="tm" x="16" y="292">artifacts/</text><text class="t3" x="196" y="292" style="font-size:14px">skills, agents, hooks</text>
+
+    <!-- 2. colleague -->
+    <text class="tl" x="440" y="12">② Chaque collègue</text>
+    <rect class="boxm" x="440" y="26" width="320" height="64" rx="3"/>
+    <text class="tm" x="456" y="51">git clone &lt;dépôt&gt;</text>
+    <text class="tm" x="456" y="75">node crewrig setup --cli claude</text>
+    <path class="ln" d="M600 90 V 114"/><path class="ln" d="M594 108 L600 114 L606 108"/>
+    <rect class="box" x="440" y="116" width="320" height="56" rx="3"/>
+    <text class="tb" x="456" y="140">Télécharge l’archive épinglée</text>
+    <text class="t3" x="456" y="160" style="font-size:13.5px">releases crewrig ou miroir interne</text>
+    <path class="ln" d="M600 172 V 190"/><path class="ln" d="M594 184 L600 190 L606 184"/>
+    <rect class="boxa" x="440" y="192" width="320" height="56" rx="3"/>
+    <text class="tb ta" x="456" y="216">Vérifie l’empreinte SHA-256</text>
+    <text class="t2" x="456" y="236" style="font-size:13.5px">écart avec le pin : refus, rien n’est exécuté</text>
+    <path class="ln" d="M600 248 V 266"/><path class="ln" d="M594 260 L600 266 L606 260"/>
+    <rect class="box" x="440" y="268" width="320" height="64" rx="3"/>
+    <text class="tb" x="456" y="292">Met en cache, puis hors ligne</text>
+    <text class="tm t3" x="456" y="314" style="font-size:12px">~/.crewrig/versions/&lt;version&gt;/</text>
+    <!-- pin feeds verification -->
+    <path class="la dash" d="M372 185 C 410 185, 400 220, 440 220"/>
+
+    <!-- 3. afterwards -->
+    <path class="ln2" d="M800 0 V 332" style="stroke:var(--rule)"/>
+    <text class="tl" x="836" y="12">③ Ensuite</text>
+    <rect class="boxm" x="836" y="26" width="300" height="64" rx="3"/>
+    <text class="tm" x="852" y="51">node crewrig update</text>
+    <text class="t3" x="852" y="75" style="font-size:14px">git pull, puis setup</text>
+    <text class="tb" x="836" y="138">Monter de version</text>
+    <text class="t2" x="836" y="162">une PR modifie crewrig.pin.json,</text>
+    <text class="t2" x="836" y="184">relue et fusionnée comme du code.</text>
+    <text class="tl" x="836" y="246">Prérequis sur le poste</text>
+    <text class="ts" x="836" y="282" style="font-size:30px">Node.js <tspan class="ta" style="fill:var(--accent)">24</tspan></text>
+  </svg>
+  <div class="pme">
+    <div><div class="k">Problème</div><p>Postes hétérogènes, installation fragile : la première séance part en débogage.</p></div>
+    <div><div class="k">Mécanisme crewrig</div><p>Un lanceur et une version épinglée dans le dépôt de l’organisation, téléchargée une fois et vérifiée par empreinte.</p></div>
+    <div><div class="k">Effet pour l’équipe</div><p>La même version pour tous, en une commande, sous Linux, macOS et Windows.</p></div>
+  </div>
+</div>
+<aside class="notes">
+<p><b>⏱ 1:00 — cumul 9:00</b></p>
+<p>Premier problème : l’installation. Avec la version 1.0.0, ça tient en trois temps.</p>
+<p><b>Un, une fois pour toute l’organisation</b> : <code>crewrig init</code> crée le dépôt de configuration de l’organisation. Dedans : le lanceur, un fichier <code>crewrig</code> écrit en Node.js ; le pin, <code>crewrig.pin.json</code>, qui fixe une version exacte et son empreinte SHA-256 ; la configuration ; et les dossiers de l’organisation : identité, équipes, rôles, skills, agents.</p>
+<p><b>Deux, chaque collègue</b> clone ce dépôt et lance <code>node crewrig setup</code> avec son CLI. Le lanceur télécharge l’archive de la version épinglée, depuis les releases de crewrig ou depuis un miroir interne, vérifie l’empreinte, et refuse tout écart : rien n’est exécuté. La version vérifiée est mise en cache ; ensuite, ça tourne hors ligne.</p>
+<p><b>Trois, ensuite</b> : <code>node crewrig update</code> fait un git pull puis relance setup. Monter de version, c’est une PR qui change le pin : relue et fusionnée comme du code. Prérequis sur le poste : Node.js 24.</p>
+<p><i>Pour l’orateur, à vérifier juste avant la présentation :</i> au 14 décembre 2026, la 1.0.0 stable n’est pas publiée. Ces commandes existent sur la branche de livraison <code>release/1822-distribution</code> et dans les préversions <code>crewrig-v1.0.0-next.1</code> à <code>next.5</code> (la dernière du 10 décembre 2026). Sur <code>main</code>, l’adoption passe encore par un fork et <code>task setup-&lt;cli&gt;-interactive</code>. La spécification écrit la commande <code>node crewrig init</code>, lancée dans une copie du dépôt modèle. « Seul prérequis » : en pratique, il faut aussi git et le CLI lui-même ; MemPalace a ses propres dépendances.</p>
+</aside>
+</section>
+
+<!-- ================================================================ 08 -->
+<section data-act="2" data-label="Contextualiser" data-timing="90">
+<div class="frame">
+  <h2>Contextualiser : un contexte <em>en couches</em></h2>
+  <svg class="dg" width="1136" height="340" viewBox="0 0 1136 340" style="margin-top:26px" aria-hidden="true">
+    <g>
+      <rect class="box" x="0" y="0" width="660" height="42" rx="2"/><text class="tm t3" x="16" y="26">00</text><text class="tb" x="60" y="26">Identité</text><text class="t2" x="200" y="26">l’agent : valeurs, posture</text><text class="tl" x="644" y="25" text-anchor="end">personnel</text>
+      <rect class="boxa" x="0" y="48" width="660" height="42" rx="2"/><text class="tm ta" x="16" y="74">10</text><text class="tb" x="60" y="74">Séniorité</text><text class="t2" x="200" y="74">de stagiaire à expert</text><text class="tl ta" x="644" y="73" text-anchor="end" style="fill:var(--accent)">choisi au setup</text>
+      <rect class="box" x="0" y="96" width="660" height="42" rx="2"/><text class="tm t3" x="16" y="122">20</text><text class="tb" x="60" y="122">Organisation</text><text class="t2" x="200" y="122">politiques communes</text><text class="tl" x="644" y="121" text-anchor="end">organisation</text>
+      <rect class="box" x="0" y="144" width="660" height="42" rx="2"/><text class="tm t3" x="16" y="170">30</text><text class="tb" x="60" y="170">Profil</text><text class="t2" x="200" y="170">la personne, ses outils, ses projets</text><text class="tl" x="644" y="169" text-anchor="end">personnel</text>
+      <rect class="boxa" x="0" y="192" width="660" height="42" rx="2"/><text class="tm ta" x="16" y="218">40</text><text class="tb" x="60" y="218">Expertise</text><text class="t2" x="200" y="218">le rôle : PO, QA, back-end…</text><text class="tl" x="644" y="217" text-anchor="end" style="fill:var(--accent)">choisi au setup</text>
+      <rect class="boxa" x="0" y="240" width="660" height="42" rx="2"/><text class="tm ta" x="16" y="266">50</text><text class="tb" x="60" y="266">Équipe</text><text class="t2" x="200" y="266">pratiques et normes</text><text class="tl" x="644" y="265" text-anchor="end" style="fill:var(--accent)">choisi au setup</text>
+      <rect class="box" x="0" y="288" width="660" height="42" rx="2"/><text class="tm t3" x="16" y="314">60·65</text><text class="tb" x="60" y="314" dx="16">Outils</text><text class="t2" x="200" y="314">mémoire, outils, serveurs MCP</text><text class="tl" x="644" y="313" text-anchor="end">organisation</text>
+    </g>
+    <text class="tl" x="716" y="12">Un ordre fixe, quatre façons de charger</text>
+    <g transform="translate(716 30)">
+      <path class="ln2" d="M0 0 H 420" style="stroke:var(--rule)"/>
+      <text class="tb" x="0" y="26">Claude Code</text><text class="t2" x="160" y="26">règles additives</text>
+      <path class="ln2" d="M0 40 H 420" style="stroke:var(--rule)"/>
+      <text class="tb" x="0" y="66">Gemini CLI</text><text class="t2" x="160" y="66">fichiers préfixés, ordre imposé</text>
+      <path class="ln2" d="M0 80 H 420" style="stroke:var(--rule)"/>
+      <text class="tb" x="0" y="106">Copilot CLI</text><text class="tm t2" x="160" y="106">*.instructions.md</text>
+      <path class="ln2" d="M0 120 H 420" style="stroke:var(--rule)"/>
+      <text class="tb" x="0" y="146">Antigravity CLI</text><text class="tm t2" x="160" y="146">AGENTS.md</text>
+      <path class="ln2" d="M0 160 H 420" style="stroke:var(--rule)"/>
+    </g>
+    <text class="tl" x="716" y="240">On n’embarque que ce qui sert</text>
+    <text class="ts" x="716" y="276" style="font-size:24px">une équipe, un rôle, un niveau</text>
+    <text class="t2" x="716" y="306">par poste, parmi le catalogue de l’organisation</text>
+  </svg>
+  <div class="pme">
+    <div><div class="k">Problème</div><p>Tout dans un seul fichier : la fenêtre sature, les règles se mélangent.</p></div>
+    <div><div class="k">Mécanisme crewrig</div><p>Une préoccupation par couche, combinées dans un ordre fixe ; chaque CLI les charge à sa façon.</p></div>
+    <div><div class="k">Effet pour l’équipe</div><p>Chaque poste n’embarque que ce qui le concerne ; chaque couche a un propriétaire.</p></div>
+  </div>
+</div>
+<aside class="notes">
+<p><b>⏱ 1:30 — cumul 10:30</b></p>
+<p>Deuxième problème : le contexte qui sature, avec des règles qui se mélangent. Quand tout est dans un seul fichier, la politique de sécurité de l’entreprise côtoie la préférence d’indentation d’un collègue, et la fenêtre se remplit de choses qui ne servent pas.</p>
+<p>crewrig sépare le contexte en couches, une préoccupation par couche, combinées dans un ordre fixe, de 00 à 65. L’identité de l’agent, ses valeurs et sa posture. La séniorité. L’organisation et ses politiques communes. Le profil de la personne. L’expertise, c’est-à-dire le rôle. L’équipe et ses pratiques. Et enfin les outils : mémoire, outils, serveurs MCP.</p>
+<p>Chaque couche a un propriétaire : la personne pour l’identité et le profil, l’organisation pour les politiques et les outils. Et trois couches, en couleur, sont choisies à l’installation : une équipe, un rôle, un niveau, parmi le catalogue de l’organisation. On n’embarque que ce qui sert.</p>
+<p>Même source, quatre façons de charger : Claude Code combine les règles de façon additive, Gemini CLI impose l’ordre par préfixes numériques, Copilot CLI lit des fichiers <code>.instructions.md</code>, Antigravity un <code>AGENTS.md</code>.</p>
+<p><i>Si on vous pose la question :</i> crewrig allège déjà certaines sessions : le protocole mémoire de l’orchestrateur n’est pas chargé par les sessions « worker » de Claude Code. Un allègement plus large du contexte fixe est proposé (ADR 0025, statut « proposé »).</p>
+</aside>
+</section>
+
+<!-- ================================================================ 09 -->
+<section data-act="2" data-label="Contextualiser" data-timing="60">
+<div class="frame">
+  <h2>Toute l’équipe, <em>pas que les devs</em></h2>
+  <svg class="dg" width="1136" height="340" viewBox="0 0 1136 340" style="margin-top:26px" aria-hidden="true">
+    <text class="tl" x="0" y="12">Rôle (expertise) × séniorité</text>
+    <g transform="translate(0 30)">
+      <text class="t3" x="232" y="18" text-anchor="middle" style="font-size:14px">stagiaire</text>
+      <text class="t3" x="342" y="18" text-anchor="middle" style="font-size:14px">junior</text>
+      <text class="t3" x="452" y="18" text-anchor="middle" style="font-size:14px">confirmé</text>
+      <text class="t3" x="562" y="18" text-anchor="middle" style="font-size:14px">expert</text>
+      <g>
+        <path class="ln2" d="M0 34 H 620" style="stroke:var(--rule)"/>
+        <text class="t2" x="0" y="62">Product Owner</text>
+        <path class="ln2" d="M0 78 H 620" style="stroke:var(--rule)"/>
+        <text class="t2" x="0" y="106">Product Manager</text>
+        <path class="ln2" d="M0 122 H 620" style="stroke:var(--rule)"/>
+        <text class="t2" x="0" y="150">QA automatisation</text>
+        <path class="ln2" d="M0 166 H 620" style="stroke:var(--rule)"/>
+        <text class="t2" x="0" y="194">Ingénieur sécurité</text>
+        <path class="ln2" d="M0 210 H 620" style="stroke:var(--rule)"/>
+        <text class="t2" x="0" y="238">Architecte logiciel</text>
+        <path class="ln2" d="M0 254 H 620" style="stroke:var(--rule)"/>
+        <text class="t2" x="0" y="282">Dév. back-end Java</text>
+        <path class="ln2" d="M0 298 H 620" style="stroke:var(--rule)"/>
+      </g>
+      <g class="fr">
+        <circle cx="232" cy="56" r="4"/><circle cx="342" cy="56" r="4"/><circle cx="562" cy="56" r="4"/>
+        <circle cx="232" cy="100" r="4"/><circle cx="342" cy="100" r="4"/><circle cx="452" cy="100" r="4"/><circle cx="562" cy="100" r="4"/>
+        <circle cx="232" cy="144" r="4"/><circle cx="452" cy="144" r="4"/><circle cx="562" cy="144" r="4"/>
+        <circle cx="232" cy="188" r="4"/><circle cx="342" cy="188" r="4"/><circle cx="452" cy="188" r="4"/><circle cx="562" cy="188" r="4"/>
+        <circle cx="232" cy="232" r="4"/><circle cx="342" cy="232" r="4"/><circle cx="452" cy="232" r="4"/><circle cx="562" cy="232" r="4"/>
+        <circle cx="232" cy="276" r="4"/><circle cx="342" cy="276" r="4"/><circle cx="452" cy="276" r="4"/>
+      </g>
+      <circle class="boxa" cx="452" cy="56" r="13"/><text class="tm ta" x="452" y="61" text-anchor="middle" style="font-size:12px">A</text>
+      <circle class="boxa" cx="342" cy="144" r="13"/><text class="tm ta" x="342" y="149" text-anchor="middle" style="font-size:12px">B</text>
+      <circle class="boxa" cx="562" cy="276" r="13"/><text class="tm ta" x="562" y="281" text-anchor="middle" style="font-size:12px">C</text>
+    </g>
+    <!-- personas -->
+    <g transform="translate(700 30)">
+      <rect class="box" x="0" y="0" width="436" height="92" rx="3"/>
+      <text class="tm ta" x="16" y="26" style="font-size:12px">A</text><text class="tb" x="40" y="26">Product Owner · confirmé</text>
+      <text class="t2" x="40" y="52" style="font-size:14px">user stories INVEST, critères testables ;</text>
+      <text class="t2" x="40" y="74" style="font-size:14px">l’assistant élargit ses angles morts</text>
+      <rect class="box" x="0" y="108" width="436" height="92" rx="3"/>
+      <text class="tm ta" x="16" y="134" style="font-size:12px">B</text><text class="tb" x="40" y="134">QA automatisation · junior</text>
+      <text class="t2" x="40" y="160" style="font-size:14px">Playwright, sélecteurs stables ;</text>
+      <text class="t2" x="40" y="182" style="font-size:14px">l’assistant livre et fait progresser</text>
+      <rect class="box" x="0" y="216" width="436" height="92" rx="3"/>
+      <text class="tm ta" x="16" y="242" style="font-size:12px">C</text><text class="tb" x="40" y="242">Dév. back-end Java · expert</text>
+      <text class="t2" x="40" y="268" style="font-size:14px">contrat d’API d’abord, Testcontainers ;</text>
+      <text class="t2" x="40" y="290" style="font-size:14px">l’assistant devient un contradicteur</text>
+    </g>
+  </svg>
+  <div class="pme">
+    <div><div class="k">Problème</div><p>L’assistant est réglé pour le développeur confirmé ; les autres rôles décrochent.</p></div>
+    <div><div class="k">Mécanisme crewrig</div><p>Deux couches choisies à l’installation, le rôle et la séniorité, dans un catalogue que l’organisation adapte.</p></div>
+    <div><div class="k">Effet pour l’équipe</div><p>Le PO, le QA et le junior reçoivent chacun un assistant à leur mesure.</p></div>
+  </div>
+</div>
+<aside class="notes">
+<p><b>⏱ 1:00 — cumul 11:30</b></p>
+<p>Cinquième problème : l’assistant doit servir toute l’équipe. En pratique, il est souvent réglé par et pour le développeur confirmé, et les autres rôles décrochent.</p>
+<p>Deux couches répondent à ça : le rôle, que crewrig appelle l’expertise, et la séniorité. Le catalogue d’exemple fourni contient des rôles qui ne sont pas des développeurs : Product Owner, Product Manager, QA automatisation, ingénieur sécurité, SRE, architecte. Et quatre niveaux : stagiaire, junior, confirmé, expert.</p>
+<p>Trois exemples. A, une PO confirmée : son assistant connaît les user stories INVEST et les critères d’acceptation testables, et son rôle est d’élargir ses angles morts. B, un QA junior : Playwright, sélecteurs stables, et un assistant qui livre tout en le faisant progresser. C, un développeur expert : l’assistant devient un pair exigeant, qui contredit et propose d’autres options.</p>
+<p>Le catalogue est un point de départ : l’organisation l’adapte à ses propres rôles.</p>
+</aside>
+</section>
+
+<!-- ================================================================ 10 -->
+<section data-act="2" data-label="Partager" data-timing="60">
+<div class="frame">
+  <h2>Partager : un catalogue d’artefacts <em>versionnés</em></h2>
+  <svg class="dg" width="1136" height="340" viewBox="0 0 1136 340" style="margin-top:26px" aria-hidden="true">
+    <text class="tl" x="0" y="12">Amont · crewrig</text>
+    <rect class="boxm" x="0" y="26" width="300" height="196" rx="3"/>
+    <rect class="box" x="16" y="42" width="268" height="76" rx="2"/>
+    <text class="tm tb" x="32" y="70">core</text><text class="t2" x="32" y="96" style="font-size:14px">le noyau du cadre</text>
+    <rect class="box" x="16" y="130" width="268" height="76" rx="2"/>
+    <text class="tm tb" x="32" y="158">library</text><text class="t2" x="32" y="184" style="font-size:14px">outillage transverse partagé</text>
+
+    <text class="tl" x="340" y="12">Votre organisation</text>
+    <rect class="boxm" x="340" y="26" width="520" height="196" rx="3"/>
+    <rect class="box dash" x="356" y="42" width="196" height="164" rx="2" style="stroke-dasharray:4 5"/>
+    <text class="tm tb" x="372" y="70">community</text>
+    <text class="t2" x="372" y="96" style="font-size:14px">bac à sable :</text>
+    <text class="t2" x="372" y="118" style="font-size:14px">on essaie, on partage</text>
+    <path class="la" d="M558 124 H 630"/><path class="la" d="M622 117 L630 124 L622 131"/>
+    <text class="tm ta" x="594" y="110" text-anchor="middle" style="font-size:11.5px">promotion</text>
+    <rect class="boxa" x="636" y="42" width="208" height="164" rx="2"/>
+    <text class="tm tb ta" x="652" y="70">org</text>
+    <text class="t2" x="652" y="96" style="font-size:14px">validé :</text>
+    <text class="t2" x="652" y="118" style="font-size:14px">la référence de l’équipe</text>
+
+    <path class="ln" d="M860 124 H 912"/><path class="ln" d="M904 117 L912 124 L904 131"/>
+    <rect class="box" x="916" y="62" width="220" height="124" rx="3"/>
+    <text class="tm" x="932" y="92">node crewrig build</text>
+    <text class="t2" x="932" y="120" style="font-size:14px">compile et montre</text>
+    <text class="t2" x="932" y="140" style="font-size:14px">ce qui sera installé,</text>
+    <text class="t2" x="932" y="160" style="font-size:14px">puis setup sur chaque poste</text>
+
+    <text class="tl" x="0" y="266">Sept types d’artefacts, écrits une fois</text>
+    <g transform="translate(0 282)">
+      <rect class="boxm" x="0" y="0" width="80" height="34" rx="17"/><text class="tm" x="40" y="22" text-anchor="middle">skill</text>
+      <rect class="boxm" x="92" y="0" width="84" height="34" rx="17"/><text class="tm" x="134" y="22" text-anchor="middle">agent</text>
+      <rect class="boxm" x="188" y="0" width="114" height="34" rx="17"/><text class="tm" x="245" y="22" text-anchor="middle">commande</text>
+      <rect class="boxm" x="314" y="0" width="76" height="34" rx="17"/><text class="tm" x="352" y="22" text-anchor="middle">hook</text>
+      <rect class="boxm" x="402" y="0" width="114" height="34" rx="17"/><text class="tm" x="459" y="22" text-anchor="middle">politique</text>
+      <rect class="boxm" x="528" y="0" width="136" height="34" rx="17"/><text class="tm" x="596" y="22" text-anchor="middle">serveur MCP</text>
+      <rect class="boxm" x="676" y="0" width="84" height="34" rx="17"/><text class="tm" x="718" y="22" text-anchor="middle">thème</text>
+    </g>
+  </svg>
+  <div class="pme">
+    <div><div class="k">Problème</div><p>Le skill qui marche reste dans le terminal de son auteur.</p></div>
+    <div><div class="k">Mécanisme crewrig</div><p>Des artefacts écrits une fois et versionnés, rangés par niveau : bac à sable communautaire, puis validé par l’organisation.</p></div>
+    <div><div class="k">Effet pour l’équipe</div><p>Une bonne pratique devient un artefact, installé chez tous au prochain setup.</p></div>
+  </div>
+</div>
+<aside class="notes">
+<p><b>⏱ 1:00 — cumul 12:30</b></p>
+<p>Troisième problème : les bonnes pratiques restent locales. Le skill qui marche, le cadre de développement par les spécifications qu’un collègue a mis au point, restent dans son terminal.</p>
+<p>crewrig les transforme en artefacts versionnés. Sept types : skills, agents, commandes, hooks, politiques, serveurs MCP, thèmes. Chacun est écrit une fois.</p>
+<p>Ils sont rangés par niveau. À gauche, l’amont, maintenu par le projet crewrig : le noyau, et une bibliothèque d’outillage transverse, par exemple les skills de la boucle de retour qu’on verra dans deux diapositives. À droite, ce qui appartient à votre organisation : un niveau <i>community</i>, le bac à sable où l’on essaie et où l’on partage, et un niveau <i>org</i>, validé, qui devient la référence de l’équipe.</p>
+<p><code>node crewrig build</code> compile le tout et montre à l’auteur ce qui sera installé ; au prochain <code>setup</code>, chaque collègue le reçoit.</p>
+</aside>
+</section>
+
+<!-- ================================================================ 11 -->
+<section data-act="2" data-label="Partager" data-timing="60">
+<div class="frame">
+  <h2>Écrit une fois, compilé pour <em>quatre CLI</em></h2>
+  <svg class="dg" width="1136" height="340" viewBox="0 0 1136 340" style="margin-top:26px" aria-hidden="true">
+    <text class="tl" x="0" y="12">Source unique</text>
+    <rect class="box" x="0" y="40" width="270" height="214" rx="3"/>
+    <text class="tm" x="18" y="74">config/</text>
+    <text class="tm" x="18" y="100">artifacts/</text>
+    <path class="ln2" d="M18 122 H 252" style="stroke:var(--rule)"/>
+    <text class="t2" x="18" y="150" style="font-size:14px">contexte, skills, agents,</text>
+    <text class="t2" x="18" y="172" style="font-size:14px">commandes, hooks</text>
+    <text class="t2" x="18" y="210" style="font-size:14px">modèle déclaré par</text>
+    <text class="t2" x="18" y="232" style="font-size:14px">profil de capacités</text>
+    <path class="ln" d="M270 147 H 352"/><path class="ln" d="M344 140 L352 147 L344 154"/>
+    <circle class="boxa" cx="400" cy="147" r="46"/>
+    <text class="tm ta" x="400" y="152" text-anchor="middle">build</text>
+    <g class="la">
+      <path d="M446 147 C 490 147, 500 62, 560 62"/>
+      <path d="M446 147 C 500 147, 510 120, 560 120"/>
+      <path d="M446 147 C 500 147, 510 176, 560 176"/>
+      <path d="M446 147 C 490 147, 500 234, 560 234"/>
+    </g>
+    <g>
+      <rect class="box" x="560" y="38" width="290" height="48" rx="3"/><text class="tb" x="578" y="68">Claude Code</text>
+      <rect class="box" x="560" y="96" width="290" height="48" rx="3"/><text class="tb" x="578" y="126">Gemini CLI</text>
+      <rect class="box" x="560" y="152" width="290" height="48" rx="3"/><text class="tb" x="578" y="182">GitHub Copilot CLI</text>
+      <rect class="box" x="560" y="210" width="290" height="48" rx="3"/><text class="tb" x="578" y="240">Antigravity CLI</text>
+    </g>
+    <rect class="boxm dash" x="560" y="282" width="290" height="44" rx="3" style="stroke-dasharray:4 5"/>
+    <text class="t2" x="578" y="309">mémoire MemPalace commune</text>
+    <path class="ln2" d="M890 0 V 332" style="stroke:var(--rule)"/>
+    <text class="tl" x="920" y="12">Parité imposée</text>
+    <text class="t2" x="920" y="48">Aucune asymétrie</text>
+    <text class="t2" x="920" y="70">silencieuse : tout écart</text>
+    <text class="t2" x="920" y="92">est justifié, preuve à</text>
+    <text class="t2" x="920" y="114">l’appui, dans la matrice CLI.</text>
+    <text class="tl" x="920" y="176">Changer de CLI</text>
+    <text class="tm" x="920" y="212" style="font-size:12.5px">setup --cli gemini</text>
+    <text class="t2" x="920" y="246">règles, skills et</text>
+    <text class="t2" x="920" y="268">mémoire suivent</text>
+  </svg>
+  <div class="pme">
+    <div><div class="k">Problème</div><p>Chacun son CLI, ses règles, ses serveurs MCP ; et l’équipe change d’outil en cours de route.</p></div>
+    <div><div class="k">Mécanisme crewrig</div><p>Une source compilée pour quatre CLI ; parité imposée, tout écart justifié.</p></div>
+    <div><div class="k">Effet pour l’équipe</div><p>Changer de CLI ne fait perdre ni les règles, ni les skills, ni la mémoire : pas d’enfermement.</p></div>
+  </div>
+</div>
+<aside class="notes">
+<p><b>⏱ 1:00 — cumul 13:30</b></p>
+<p>Quatrième problème : tout le monde n’a pas le même CLI, ni les mêmes règles, ni les mêmes serveurs MCP. Et une équipe peut changer d’outil en cours de route, pour des raisons de coût, de contrat ou de qualité.</p>
+<p>Dans crewrig, la source est unique : la configuration et les artefacts. Le build la compile pour quatre CLI : Claude Code, Gemini CLI, GitHub Copilot CLI et Antigravity CLI. Même les agents ne nomment pas un modèle : ils déclarent un profil de capacités, que chaque CLI résout à la compilation.</p>
+<p>La parité est une règle du projet, pas une intention : aucune asymétrie silencieuse. Quand une fonction ne peut pas exister sur un CLI, l’écart est justifié, preuve à l’appui, dans la matrice des CLI.</p>
+<p>Conséquence pour l’équipe : changer de CLI, c’est relancer setup avec un autre <code>--cli</code>. Les règles et les skills sont recompilés, et la mémoire MemPalace est commune aux quatre. Pas d’enfermement chez un éditeur.</p>
+</aside>
+</section>
+
+<!-- ================================================================ 12 -->
+<section data-act="2" data-label="Apprendre" data-timing="60">
+<div class="frame">
+  <h2>Deux mémoires, <em>deux propriétaires</em></h2>
+  <svg class="dg" width="1136" height="340" viewBox="0 0 1136 340" style="margin-top:26px" aria-hidden="true">
+    <!-- agents -->
+    <rect class="box" x="0" y="0" width="548" height="300" rx="3"/>
+    <text class="tl" x="24" y="32">Mémoire des agents</text>
+    <text class="ts" x="24" y="68" style="font-size:28px">MemPalace</text>
+    <rect class="boxm" x="24" y="92" width="240" height="120" rx="3"/>
+    <text class="tm t3" x="36" y="112" style="font-size:11.5px">aile · projet</text>
+    <rect class="boxm" x="36" y="122" width="216" height="80" rx="3"/>
+    <text class="tm t3" x="48" y="142" style="font-size:11.5px">pièce · sujet</text>
+    <rect class="boxa" x="48" y="152" width="90" height="38" rx="2"/>
+    <text class="tm ta" x="93" y="176" text-anchor="middle" style="font-size:11.5px">tiroir</text>
+    <rect class="boxa" x="148" y="152" width="90" height="38" rx="2"/>
+    <text class="tm ta" x="193" y="176" text-anchor="middle" style="font-size:11.5px">tiroir</text>
+    <g transform="translate(296 104)">
+      <circle class="fa" cx="4" cy="-5" r="3"/><text class="t2" x="18" y="0">persistante</text>
+      <circle class="fa" cx="4" cy="27" r="3"/><text class="t2" x="18" y="32">entre sessions</text>
+      <circle class="fa" cx="4" cy="59" r="3"/><text class="t2" x="18" y="64">entre les quatre CLI</text>
+      <circle class="fa" cx="4" cy="91" r="3"/><text class="t2" x="18" y="96">reprise de tâche</text>
+    </g>
+    <text class="t2" x="24" y="252">Une décision prise dans Claude Code</text>
+    <text class="t2" x="24" y="274">se retrouve depuis Gemini CLI.</text>
+
+    <!-- person -->
+    <rect class="box" x="588" y="0" width="548" height="300" rx="3"/>
+    <text class="tl" x="612" y="32">Second cerveau de la personne</text>
+    <text class="ts" x="612" y="68" style="font-size:28px">Obsidian <tspan class="t3" style="fill:var(--ink-3);font-size:20px">ou un équivalent</tspan></text>
+    <!-- notebook + lock -->
+    <rect class="boxm" x="612" y="92" width="96" height="120" rx="3"/>
+    <path class="ln2" d="M630 92 V 212"/>
+    <path class="ln2" d="M644 120 h48 M644 136 h40 M644 152 h48 M644 168 h28"/>
+    <rect class="boxa" x="682" y="182" width="40" height="32" rx="3"/>
+    <path class="la" d="M692 182 v-8 a10 10 0 0 1 20 0 v8"/>
+    <g transform="translate(756 104)">
+      <circle class="fi" cx="4" cy="-5" r="3"/><text class="t2" x="18" y="0">les notes de la personne</text>
+      <circle class="fi" cx="4" cy="27" r="3"/><text class="t2" x="18" y="32">lecture libre par l’agent</text>
+      <circle class="fa" cx="4" cy="59" r="3"/><text class="t2" x="18" y="64">écriture seulement</text>
+      <text class="t2" x="18" y="86">avec son accord</text>
+    </g>
+    <text class="t2" x="612" y="252">La personne garde la main</text>
+    <text class="t2" x="612" y="274">sur ce qu’elle sait.</text>
+    <text class="t3" x="0" y="330" style="font-size:14px">Plus une mémoire de travail éphémère, le temps d’un raisonnement.</text>
+  </svg>
+  <div class="pme">
+    <div><div class="k">Problème</div><p>L’agent oublie tout entre deux sessions, et d’un outil à l’autre.</p></div>
+    <div><div class="k">Mécanisme crewrig</div><p>MemPalace pour les agents, partagée entre outils et sessions ; Obsidian ou un équivalent pour la personne.</p></div>
+    <div><div class="k">Effet pour l’équipe</div><p>Le travail reprend là où il s’est arrêté, quel que soit l’outil.</p></div>
+  </div>
+</div>
+<aside class="notes">
+<p><b>⏱ 1:00 — cumul 14:30</b></p>
+<p>On passe à « apprendre », avec la deuxième moitié du problème deux : l’agent oublie tout entre deux sessions, et d’un outil à l’autre.</p>
+<p>crewrig distingue deux mémoires, avec deux propriétaires. À gauche, la mémoire des agents : MemPalace. Elle est persistante, elle survit aux sessions, et surtout elle est partagée entre les quatre CLI. Elle est rangée en ailes, une par projet, en pièces par sujet, et en tiroirs. Un protocole de reprise de tâche permet à un agent de reprendre le travail laissé par un autre. Une décision prise dans une session Claude Code se retrouve plus tard depuis Gemini CLI.</p>
+<p>À droite, le second cerveau de la personne : Obsidian, ou un équivalent. Ce sont ses notes à elle. L’agent peut les lire librement, mais il n’y écrit qu’avec son accord explicite.</p>
+<p>Il existe aussi une mémoire de travail éphémère, le temps d’un raisonnement, mais elle ne survit pas à la session.</p>
+<p><i>À vérifier avant de présenter :</i> dans les sources crewrig, le second cerveau est documenté pour Obsidian uniquement (via un serveur MCP Obsidian optionnel). « Notion, Evernote… » est une équivalence de principe ; aucune intégration n’existe pour eux dans le dépôt.</p>
+</aside>
+</section>
+
+<!-- ================================================================ 13 -->
+<section data-act="2" data-label="Apprendre" data-timing="30">
+<div class="frame">
+  <h2>Les irritants deviennent <em>des corrections</em></h2>
+  <svg class="dg" width="1136" height="340" viewBox="0 0 1136 340" style="margin-top:26px" aria-hidden="true">
+    <g transform="translate(300 166)">
+      <circle class="la" cx="0" cy="0" r="124"/>
+      <path class="la" d="M76.4 -90.5 L87.7 -87.7 L84.8 -99.0"/>
+      <path class="la" d="M90.5 76.4 L87.7 87.7 L99.0 84.8"/>
+      <path class="la" d="M-76.4 90.5 L-87.7 87.7 L-84.8 99.0"/>
+      <path class="la" d="M-90.5 -76.4 L-87.7 -87.7 L-99.0 -84.8"/>
+      <text class="ts" x="0" y="-6" text-anchor="middle" style="font-size:24px">la boucle</text>
+      <text class="ts" x="0" y="22" text-anchor="middle" style="font-size:24px"><tspan style="font-style:italic;fill:var(--accent)">harness</tspan></text>
+    </g>
+    <g>
+      <rect class="box" x="212" y="0" width="176" height="56" rx="3"/><text class="tb" x="300" y="24" text-anchor="middle">1 · Signaler</text><text class="tm t3" x="300" y="44" text-anchor="middle" style="font-size:11.5px">harness-report</text>
+      <rect class="box" x="370" y="138" width="190" height="56" rx="3"/><text class="tb" x="465" y="162" text-anchor="middle">2 · Regrouper</text><text class="tm t3" x="465" y="182" text-anchor="middle" style="font-size:11.5px">harness-curator</text>
+      <rect class="box" x="212" y="276" width="176" height="56" rx="3"/><text class="tb" x="300" y="300" text-anchor="middle">3 · Corriger</text><text class="t3" x="300" y="320" text-anchor="middle" style="font-size:13px">branche et PR</text>
+      <rect class="box" x="40" y="138" width="190" height="56" rx="3"/><text class="tb" x="135" y="162" text-anchor="middle">4 · Réinstaller</text><text class="t3" x="135" y="182" text-anchor="middle" style="font-size:13px">nouvelle version</text>
+    </g>
+    <path class="ln2" d="M640 0 V 332" style="stroke:var(--rule)"/>
+    <text class="tl" x="680" y="12">Ce qui déclenche un signalement</text>
+    <g transform="translate(680 46)">
+      <text class="t2" x="0" y="0">l’utilisateur corrige ou annule l’action</text>
+      <text class="t2" x="0" y="28">un contournement imposé par un autre skill</text>
+      <text class="t2" x="0" y="56">un outil surprend une deuxième fois</text>
+      <text class="t2" x="0" y="84">une étape documentée manque ou se contredit</text>
+      <text class="t2" x="0" y="112">un garde-fou bloque une action légitime</text>
+    </g>
+    <text class="tl" x="680" y="214">Où arrive le ticket</text>
+    <text class="t2" x="680" y="248">composant amont : le dépôt crewrig</text>
+    <text class="t2" x="680" y="276">composant maison : le dépôt de</text>
+    <text class="t2" x="680" y="298">l’organisation</text>
+  </svg>
+  <div class="pme">
+    <div><div class="k">Problème</div><p>Les irritants se racontent à la machine à café, puis se perdent.</p></div>
+    <div><div class="k">Mécanisme crewrig</div><p>L’agent signale la friction, un curateur la regroupe en ticket, la correction revient à tous.</p></div>
+    <div><div class="k">Effet pour l’équipe</div><p>L’outillage s’améliore à l’usage.</p></div>
+  </div>
+</div>
+<aside class="notes">
+<p><b>⏱ 0:30 — cumul 15:00</b></p>
+<p>Septième problème : les irritants se perdent. La boucle <i>harness</i> les capte. Pendant le travail, quand un signal se déclenche, par exemple l’utilisateur annule ce que l’agent vient de faire, ou un outil surprend pour la deuxième fois, l’agent signale la friction, sans interrompre sa tâche. Un curateur regroupe ces signalements et ouvre un ticket par groupe : dans le dépôt crewrig si le composant vient de l’amont, dans le dépôt de l’organisation s’il est maison. La correction passe par une branche et une PR, puis revient à tous à la réinstallation.</p>
+</aside>
+</section>
+
+<!-- ================================================================ 14 -->
+<section data-act="3" data-label="Mesurer" data-timing="60">
+<div class="frame">
+  <h2>Mesurer l’usage <em>réel</em></h2>
+  <p class="lead">Les jetons et leur coût, par session, agent, CLI, tâche et ticket.</p>
+  <svg class="dg" width="1136" height="370" viewBox="0 0 1136 370" style="margin-top:26px" aria-hidden="true">
+    <g>
+      <rect class="box" x="0" y="0" width="170" height="64" rx="3"/><text class="tb" x="14" y="27">Capture</text><text class="t3" x="14" y="49" style="font-size:13px">hook ou relevé du CLI</text>
+      <rect class="box" x="193" y="0" width="170" height="64" rx="3"/><text class="tb" x="207" y="27">Enregistrement</text><text class="t3" x="207" y="49" style="font-size:13px">un format unique</text>
+      <rect class="box" x="386" y="0" width="170" height="64" rx="3"/><text class="tb" x="400" y="27">Stockage</text><text class="t3" x="400" y="49" style="font-size:13px">journal local</text>
+      <rect class="boxa" x="579" y="0" width="170" height="64" rx="3"/><text class="tb ta" x="593" y="27">Attribution</text><text class="t2" x="593" y="49" style="font-size:13px">à la tâche, au ticket</text>
+      <rect class="box" x="772" y="0" width="170" height="64" rx="3"/><text class="tb" x="786" y="27">Tarification</text><text class="t3" x="786" y="49" style="font-size:13px">prix de référence</text>
+      <rect class="boxa" x="965" y="0" width="170" height="64" rx="3"/><text class="tb ta" x="979" y="27">Tableau de bord</text><text class="t2" x="979" y="49" style="font-size:13px">page, serveur, terminal</text>
+      <g class="ln"><path d="M172 32 H 191"/><path d="M365 32 H 384"/><path d="M558 32 H 577"/><path d="M751 32 H 770"/><path d="M944 32 H 963"/></g>
+    </g>
+    <!-- dashboard sketch -->
+    <rect class="box" x="0" y="104" width="640" height="252" rx="3"/>
+    <text class="tl" x="20" y="132">Tableau de bord d’usage · esquisse</text>
+    <g transform="translate(20 156)">
+      <text class="tm t3" x="0" y="14">session</text><rect class="fr" x="120" y="2" width="420" height="14"/><rect class="fi" x="120" y="2" width="300" height="14"/>
+      <text class="tm t3" x="0" y="52">agent</text><rect class="fr" x="120" y="40" width="420" height="14"/><rect class="fi" x="120" y="40" width="210" height="14"/>
+      <text class="tm t3" x="0" y="90">CLI</text><rect class="fr" x="120" y="78" width="420" height="14"/><rect class="fi" x="120" y="78" width="360" height="14"/>
+      <text class="tm t3" x="0" y="128">tâche</text><rect class="fr" x="120" y="116" width="420" height="14"/><rect class="fa" x="120" y="116" width="250" height="14"/>
+      <text class="tm t3" x="0" y="166">ticket</text><rect class="fr" x="120" y="154" width="420" height="14"/><rect class="fa" x="120" y="154" width="170" height="14"/>
+    </g>
+    <!-- guarantees -->
+    <g transform="translate(696 104)">
+      <path class="ln" d="M0 0 H 440"/>
+      <text class="tb" x="0" y="30">Activé CLI par CLI</text>
+      <text class="t2" x="0" y="52" style="font-size:14.5px">la capture est proposée au setup, jamais imposée</text>
+      <path class="ln2" d="M0 84 H 440" style="stroke:var(--rule)"/>
+      <text class="tb" x="0" y="114">Des métadonnées, pas des conversations</text>
+      <text class="t2" x="0" y="136" style="font-size:14.5px">aucun prompt ni réponse n’est affiché</text>
+      <path class="ln2" d="M0 168 H 440" style="stroke:var(--rule)"/>
+      <text class="tb" x="0" y="198">Un prix de comparaison</text>
+      <text class="t2" x="0" y="220" style="font-size:14.5px">une estimation de référence, pas une facture</text>
+    </g>
+  </svg>
+</div>
+<aside class="notes">
+<p><b>⏱ 1:00 — cumul 16:00</b></p>
+<p>Acte 3. Sixième problème : on demande des indicateurs à l’équipe, mais on ne mesure ni l’usage ni le coût.</p>
+<p>crewrig capture les jetons consommés et leur coût, en six étapes : la capture depuis le CLI, un format d’enregistrement unique, un journal local, l’attribution à la tâche ou au ticket, la tarification, et un tableau de bord sous trois formes : une page statique, un serveur local, un rapport dans le terminal.</p>
+<p>On peut ainsi répondre à des questions concrètes : combien a coûté ce ticket ? Quel agent consomme le plus ? Quelle différence entre deux CLI sur la même tâche ?</p>
+<p>Trois garanties : la capture est activée CLI par CLI, proposée au setup, jamais imposée. Le tableau de bord lit des métadonnées, jamais le texte des conversations, et ne va pas sur le réseau. Et le prix affiché est une estimation de comparaison, pas une facture.</p>
+<p><i>Précision si on vous la demande :</i> la finesse de mesure varie selon le CLI : par requête pour Claude Code, Gemini CLI et Copilot CLI en interactif, cumulée sur la session pour Antigravity CLI en interactif.</p>
+</aside>
+</section>
+
+<!-- ================================================================ 15 -->
+<section data-act="3" data-label="Ce qui reste à faire" data-timing="60">
+<div class="frame">
+  <h2>Sécurité et cloisonnement : <em>la feuille de route</em></h2>
+  <p class="lead">Le problème est reconnu, pas encore résolu.</p>
+  <div class="g12 roadmap" style="margin-top:44px">
+    <div class="c-1-5">
+      <div class="col-h"><h3>Déjà là</h3><span class="badge">garde-fous de base</span></div>
+      <div class="item">
+        <svg class="dg ic" width="22" height="22" viewBox="0 0 22 22"><circle class="ln" cx="11" cy="11" r="10"/><path class="ln" d="M6.5 11.5 L9.5 14.5 L15.5 8"/></svg>
+        <div><h4>Fichiers copiés, jamais liés</h4><p>Une branche malveillante ne peut pas réécrire les consignes de l’assistant.</p></div>
+      </div>
+      <div class="item">
+        <svg class="dg ic" width="22" height="22" viewBox="0 0 22 22"><circle class="ln" cx="11" cy="11" r="10"/><path class="ln" d="M6.5 11.5 L9.5 14.5 L15.5 8"/></svg>
+        <div><h4>Version vérifiée par empreinte</h4><p>SHA-256 épinglé ; aucune option ne permet de passer outre.</p></div>
+      </div>
+    </div>
+    <div class="c-6-12" style="padding-left:28px">
+      <div class="col-h plan"><h3 class="acc">Prévu</h3><span class="badge plan">feuille de route</span></div>
+      <div class="item">
+        <svg class="dg ic" width="22" height="22" viewBox="0 0 22 22"><circle class="la dash" cx="11" cy="11" r="10" style="stroke-dasharray:3 3"/></svg>
+        <div><h4>Le <i>sandboxing</i></h4><p>Borner ce que l’agent voit et touche : la configuration, les projets visibles, le réseau, l’outillage.</p></div>
+      </div>
+      <div class="item">
+        <svg class="dg ic" width="22" height="22" viewBox="0 0 22 22"><circle class="la dash" cx="11" cy="11" r="10" style="stroke-dasharray:3 3"/></svg>
+        <div><h4>Le changement de contexte ciblé</h4><p>Par sous-agent ou par répertoire, selon le principe du micro-contexte : chaque tâche reçoit le contexte dont elle a besoin, rien de plus.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+<p><b>⏱ 1:00 — cumul 17:00</b></p>
+<p>Huitième et dernier problème : la sécurité et le cloisonnement entre contextes, entre clients ou entre équipes. Je préfère être honnête : le problème est reconnu, il n’est pas encore résolu.</p>
+<p>Ce qui existe déjà, ce sont des garde-fous de base. Les fichiers de contexte sont copiés, jamais liés par lien symbolique : une branche malveillante ne peut pas réécrire les consignes de l’assistant. Et la version installée est vérifiée par son empreinte SHA-256 ; aucune option, aucune variable ne permet de passer outre.</p>
+<p>Ce qui est prévu. D’abord le <i>sandboxing</i> : borner ce que l’agent voit et touche, c’est-à-dire la configuration, les projets visibles, le réseau et l’outillage. Ensuite le changement de contexte ciblé, par sous-agent ou par répertoire. C’est le principe du micro-contexte, ou contexte ciblé : chaque tâche reçoit le contexte dont elle a besoin, rien de plus.</p>
+<p><i>Pour l’orateur :</i> le cloisonnement par client fait l’objet de l’ADR 0027 « Isolate per-client configuration spheres », au statut « proposé » : une sphère par client, choisie explicitement ou d’après le répertoire de travail, avec une mémoire séparée. Le <i>sandboxing</i> (configuration, projets visibles, réseau, outillage) n’a pas encore de spécification ni d’ADR dans le dépôt ; il vient du plan de la présentation. Ne pas annoncer de date.</p>
+</aside>
+</section>
+
+<!-- ================================================================ 16 -->
+<section data-act="4" data-label="Ce que ça change" data-timing="30">
+<div class="frame">
+  <h2>Ce que ça change</h2>
+  <div style="margin-top:64px">
+    <div class="ba"><div class="was">On diffusait un fichier.</div>
+      <svg class="dg" width="40" height="20" viewBox="0 0 40 20"><path class="la" d="M2 10 H 36 M28 3 L36 10 L28 17"/></svg>
+      <div class="now">On diffuse une <em>pratique</em>.</div></div>
+    <div class="ba"><div class="was">L’outillage était subi.</div>
+      <svg class="dg" width="40" height="20" viewBox="0 0 40 20"><path class="la" d="M2 10 H 36 M28 3 L36 10 L28 17"/></svg>
+      <div class="now">L’équipe l’améliore <em>elle-même</em>.</div></div>
+  </div>
+  <div style="margin-top:56px">
+    <span class="chip">installer</span><span class="chip">contextualiser</span><span class="chip">partager</span><span class="chip">apprendre</span><span class="chip a">mesurer</span><span class="chip a" style="border-style:dashed">cloisonner · prévu</span>
+  </div>
+</div>
+<aside class="notes">
+<p><b>⏱ 0:30 — cumul 17:30</b></p>
+<p>Ce que ça change, en deux phrases. Avant, on diffusait un fichier ; maintenant, on diffuse une pratique, versionnée, relue, installée chez tous. Avant, l’outillage était subi ; maintenant, l’équipe l’améliore elle-même, à partir de ce qui coince sur le terrain.</p>
+</aside>
+</section>
+
+<!-- ================================================================ 17 -->
+<section data-act="4" data-label="Questions" data-timing="30">
+<div class="frame">
+  <h1 style="font-size:96px;margin-top:10px">Questions <em>?</em></h1>
+  <p class="lead">Tout est public : le code, la documentation et cette présentation.</p>
+  <div class="qlinks">
+    <div class="qlink">
+      <div class="qr"><img src="assets/img/qr-crewrig.svg" alt="QR code vers le dépôt crewrig"></div>
+      <div><span class="eyebrow">Le dépôt crewrig</span><h3>Code, documentation, décisions</h3><div class="url">github.com/crewrig/crewrig</div></div>
+    </div>
+    <div class="qlink">
+      <div class="qr"><img src="assets/img/qr-deck.svg" alt="QR code vers la présentation"></div>
+      <div><span class="eyebrow">Cette présentation</span><h3>Diapositives et notes</h3><div class="url">hcross.github.io/<br>crewrig-team-adoption</div></div>
+    </div>
+  </div>
+</div>
+<aside class="notes">
+<p><b>⏱ 0:30 — cumul 18:00</b>, puis 10 minutes de questions.</p>
+<p>Merci. Les deux liens sont à l’écran : le dépôt crewrig, avec le code, la documentation et les décisions d’architecture, et cette présentation, avec ses notes. Place à vos questions.</p>
+<p><i>Questions probables :</i> « Quand sort la 1.0.0 ? » : les préversions sont publiées, la stable suit la fusion de la branche de livraison ; ne pas annoncer de date. « Et si on n’utilise qu’un seul CLI ? » : les couches, le catalogue, la mémoire et la mesure servent quand même. « Qui maintient le dépôt de configuration de l’organisation ? » : celle ou celui qui porte l’outillage dans l’équipe, avec des revues de PR comme pour du code.</p>
+</aside>
+</section>
+
+</div></div>
+
+<script src="vendor/reveal/dist/reveal.js"></script>
+<script src="vendor/reveal/plugin/notes/notes.js"></script>
+<script src="assets/js/deck.js"></script>
+</body>
+</html>
