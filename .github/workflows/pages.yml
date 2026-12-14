@@ -1,0 +1,53 @@
+name: Publier la présentation sur GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vérifier que les fichiers servis sont présents
+        run: |
+          for f in index.html assets/css/deck.css assets/js/deck.js vendor/reveal/dist/reveal.js \
+                   vendor/reveal/plugin/notes/notes.js pdf/crewrig-team-adoption.pdf; do
+            test -f "$f" || { echo "::error::fichier manquant : $f"; exit 1; }
+          done
+          # Aucune ressource externe : la présentation doit fonctionner hors ligne.
+          if grep -nE '(src|href)="https?://' index.html; then
+            echo "::error::ressource externe détectée dans index.html"; exit 1
+          fi
+      - name: Assembler le site
+        run: |
+          mkdir -p _site
+          cp -R index.html assets vendor pdf _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
